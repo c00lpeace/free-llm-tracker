@@ -242,6 +242,8 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
   <details>
   <summary>더보기 — 무료 모델 범위 안내</summary>
 
+  - 2026-12-16 18:00 공식 changelog·가격표 직접 확인: 최신 항목 2026-12-15 `gemini-decision-2` 출시 (Decisions API 판정 전용, Free Tier 입력 "Free of charge"·출력 토큰 0개 — Hermes 채팅 연결 대상 아님) 및 `lyria-4` GA (음악 생성, Free Tier 없음). 가격표 "Free of charge" 93건 (아침 95건에서 감소 — 감소 항목 특정 불가), 대표 3종 무료 유지로 대표 변경 없음 (출처: https://ai.google.dev/gemini-api/docs/changelog, https://ai.google.dev/gemini-api/docs/pricing).
+
   - 2026-12-12 06:00 공식 changelog: 최신 항목 2026-12-11 `Gemini 4 프롬프트 캐싱 요금 변경 예고` (2027-01-12 시행 — Gemini 4 모델 캐시 쓰기 비용이 기본 입력 요금의 1.25배로, 프롬프트 캐싱 기본 최소 5분 TTL로 95% 읽기 할인 적용) — 무료 티어 가격표 "Free of charge" 95건 유지, 대표 3종(`gemini-3.8-flash`·`gemini-3.5-flash-lite`·`gemini-4-hydrogen`) Free Tier 전부 "Free of charge" 유지 — 무료 채팅 모델 변경 없음. 대표 모델 변경 없음 (출처: https://ai.google.dev/gemini-api/docs/changelog, https://ai.google.dev/gemini-api/docs/pricing).
 
   - 2026-12-11 06:00 공식 changelog: 최신 항목 2026-12-10 `gemini-transcribe-1`·`gemini-transcribe-live-1` 출시 (음성 전사 모델 — 가격표 기준 Free Tier 입·출력 "Free of charge", 단 전사 전용이라 Hermes 채팅 연결 대상 아님) 및 `gemini-omni-1.1-flash` deprecated (2026-12-10부터 `gemini-omni-1.2-flash`로 자동 라우팅 — Omni는 영상 생성·편집 모델로 Free Tier "Not available"이라 무료 채팅 범위와 무관). 가격표 기준 `gemini-3.8-flash`·`gemini-3.5-flash-lite`·`gemini-4-hydrogen` Free Tier 전부 "Free of charge" 유지 (가격표 "Free of charge" 91→95건은 전사 모델 2종 신규분) — 무료 채팅 모델 변경 없음. 대표 모델 변경 없음 (출처: https://ai.google.dev/gemini-api/docs/changelog, https://ai.google.dev/gemini-api/docs/pricing).
@@ -281,14 +283,16 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 ## OpenRouter (이전 조사) <span class="prio p-mid">중간</span>
 
-- **대표 무료 모델 (사용성 순, 2026-12-09 06:00 기준 — 로테이션됨):**
-  - `meta/muse-ember-1.1:free` — Meta 경량 실행 모델, 코딩·에이전트 반복 작업 특화 (1M 컨텍스트·최대 출력 512K 토큰, 2026-12-15 23:59 PST까지 무료 — 이후 입력 $0.07/출력 $0.35 per 1M 유료 전환, #1 신규 편입)
-  - `recursive/flint-v1.1:free` — 오픈 웨이트 코딩 모델, 도구 호출·추론 지원 (#2로 이동)
-  - `nvidia/nemotron-3-ultra-550b-a55b:free` — 초대형 (#3으로 이동)
+- **대표 무료 모델 (사용성 순, 2026-12-16 18:00 기준 — 로테이션됨):**
+  - `recursive/flint-v1.1:free` — 오픈 웨이트 코딩 모델, 도구 호출·추론 지원 (#1으로 승격)
+  - `nvidia/nemotron-3-ultra-550b-a55b:free` — 초대형 (#2로 승격)
+  - `z-ai/glm-5.3:free` — GLM-5.3, 1M 컨텍스트 (#3 신규 편입)
   <details>
   <summary>더보기 — 전체 무료 모델 안내</summary>
 
   - 전체 무료 모델: [OpenRouter 무료 모델 목록 — 가격 $0 필터](https://openrouter.ai/models?max_price=0) — 가격 필터(max_price=0)가 적용된 주소로, 열면 $0 모델만 보임 (2026-10-21 라이브 브라우저 직접 확인 — 직접 열어도 필터 유지, 표시 모델 전부 `(free)`·$0 표기, 모델명 끝에 `:free`, 로테이션됨). 무료 전용 컬렉션 [Free AI Models on OpenRouter](https://openrouter.ai/collections/free-models)도 있음 (사용량 기준 상위 무료 모델 랭킹)
+  - 2026-12-16 18:00 공개 API 라이브 확인 + 재확인 (2회 동일): `:free` 14종→13종 — `meta/muse-ember-1.1:free`가 카탈로그에서 제거되고 유료 `meta/muse-ember-1.1`만 잔류 (입력 $0.07/출력 $0.35 per 1M, 2026-12-15 23:59 PST 무료 만료 반영). 잔류 13종 전부 잔류. 대표 변경: `muse-ember-1.1:free`(#1) 제외, `recursive/flint-v1.1:free` #1·`nvidia/nemotron-3-ultra-550b-a55b:free` #2 승격, `z-ai/glm-5.3:free` #3 신규 편입. 전체 카탈로그 472→473종 (출처: https://openrouter.ai/api/v1/models).
+
   - 2026-12-16 06:00 공개 API 라이브 확인 + 재확인 (2회 동일): `:free` 13종→14종 — `scaledown/toolcall-fast:free` 신규 등재 (ScaleDown Toolcall Fast, 도구 호출 전용 제약 디코딩 모델, 입력 100K 컨텍스트, prompt/output $0 직접 확인, 2026-12-15 출시). 기존 13종·대표 3종 전부 잔류 — 대표 변경 없음 (도구 호출 전용이라 일반 채팅 대표로는 부적합, muse-ember 무료는 2026-12-15 23:59 PST까지로 오늘 16:59 KST 만료 예정). 전체 카탈로그 470→472종 (출처: https://openrouter.ai/api/v1/models).
 
   - 2026-12-15 06:00 공개 API 라이브 확인 + 재확인 (2회 동일): `:free` 11종→13종 — `z-ai/glm-5.3:free` 신규 등재 (GLM-5.3, 1M 컨텍스트, prompt/output $0 직접 확인) 및 `~z-ai/glm-latest:free` 신규 등재 (최신 GLM 계열 리다이렉트 별칭, 1M 컨텍스트, $0 직접 확인). 기존 11종 전부 잔류. 대표 3종(`meta/muse-ember-1.1:free`·`recursive/flint-v1.1:free`·`nvidia/nemotron-3-ultra-550b-a55b:free`) 전부 잔류 — 대표 변경 없음 (muse-ember 무료는 2026-12-15 23:59 PST까지). 전체 카탈로그 466→469종 (출처: https://openrouter.ai/api/v1/models).
@@ -604,12 +608,13 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 ## Token Harbor <span class="prio p-low">낮음</span>
 
-- **대표 무료 모델 (2026-12-11 18:00 텍스트 추출 직접 확인 + 재확인 — Free 카테고리 :free ID 3종):**
-  - `muse-ember-1.1:free` — Free, Limited time 표기 (Meta 경량 실행 모델, 1M 컨텍스트·최대 출력 512K 토큰 — 2026-12-11 저녁 신규)
-  - `deepseek-v4.1-flash:free` — FREE (뱃지 없음)
-  - `mimo-v2.6-flash:free` — FREE (뱃지 없음)
+- **대표 무료 모델 (2026-12-16 18:00 텍스트 추출 직접 확인 + 재확인 — Free 카테고리 :free ID 2종):**
+  - `deepseek-v4.1-flash:free` — FREE (뱃지 없음, #1으로 승격)
+  - `mimo-v2.6-flash:free` — FREE (뱃지 없음, #2로 승격)
   <details>
   <summary>더보기 — 전체 무료 모델 안내</summary>
+
+  - 2026-12-16 18:00 텍스트 추출 직접 확인 + 재확인 (2회 동일): Free 카테고리 :free ID 3종→2종 — `muse-ember-1.1:free`가 페이지에서 소실 (무료 만료 반영). 잔류 2종(`deepseek-v4.1-flash:free`·`mimo-v2.6-flash:free`). 대표 변경: `muse-ember-1.1:free`(#1) 제외 (출처: https://tokenharbor.ai/models?category=free).
 
   - 2026-12-11 18:00 텍스트 추출 직접 확인 + 재확인 (2회 동일): Free 카테고리 :free ID 2종→3종 — `muse-ember-1.1:free` 신규 행 추가 (Meta Muse Ember 1.1 — 경량 실행 모델, 1M 컨텍스트·최대 출력 512K 토큰, 페이지 표시 'Free'·'Limited time'). plain `muse-ember-1.1` 행은 아침부터 Free 표기 유지 — 저녁에 :free 변형 행이 별도로 추가돼 페이지 표시 행 수 3→4행. Muse Ember 행 2종 모두 'Limited time' 표기 신규 (아침에는 표기 없음 — 종료일 미표시). 잔류 2종(`deepseek-v4.1-flash:free`·`mimo-v2.6-flash:free`) 'Free' 표기 유지. 대표 변경: `muse-ember-1.1:free`를 #1으로 신규 편입 (출처: https://tokenharbor.ai/models?category=free).
 
@@ -786,14 +791,15 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 ## Api.Airforce <span class="prio p-low">낮음</span>
 
-- **대표 무료 모델 (`tier: "free"` 기준 — 2026-12-16 06:00 공개 API 직접 확인, tier-free 24종·정상 3종):**
-  - `kimi-k2.7-code` — 무료 티어, 정상 복귀 (major_outage→operational, 2026-11-09 아침 확인 — 1회 비정상 후 복귀라 대표 유지)
-  - `gpt-oss-20b` — 무료 티어, 2026-11-15 아침 major_outage→operational 복귀 후 안정 유지 (11/16 3회 연속 정상 확인, 이후 전 워치 stable — `llama-instant` 2회 연속 비정상 제외로 #3 신규 편입, 12/10 확인)
-  - `mistral-large-4` — 무료 티어, 12/15 저녁 복귀에 이어 12/16 아침에도 stable 유지 (2회 연속 정상 — 대표 #3으로 복원)
+- **대표 무료 모델 (`tier: "free"` 기준 — 2026-12-16 18:00 공개 API 직접 확인, tier-free 23종·정상 2종):**
+  - `kimi-k2.7-code` — 무료 티어, stable 유지
+  - `gpt-oss-20b` — 무료 티어, stable 유지
   <details>
   <summary>더보기 — 전체 무료 모델 목록</summary>
 
   - 전체 목록: [Api.Airforce 무료 모델 목록](https://api.airforce/ko/models/?plans=free) (한국어, Free 플랜 필터) · [모델 카탈로그 API](https://api.airforce/v1/models) — `tier: "free"`인 항목이 무료 (2026-10-15 기준 전체 657종 중 29종). ※ `access_tiers`는 유료 모델도 전부 `["free"]`라 무료 지표로 사용 불가.
+  - 2026-12-16 18:00 공개 API 직접 확인 + 재확인 (2회 동일): tier-free 24종→23종, 정상 3종→2종 — `mistral-large-4`가 카탈로그에서 소실 (유사 ID `mistral-large-4-0`은 paid·operational로만 잔류). 정상 2종(`kimi-k2.7-code`·`gpt-oss-20b` stable), 대표에서 `mistral-large-4` 제외. 전체 카탈로그 802→743종 (출처: https://api.airforce/v1/models).
+
   - 2026-12-16 06:00 공개 API 직접 확인: tier-free 24종 유지, 정상 3종 유지 (`kimi-k2.7-code`·`gpt-oss-20b`·`mistral-large-4` stable) — `mistral-large-4`가 2회 연속 정상이라 대표 #3으로 복원. 전체 카탈로그 798→802종. 분 단위 뒤집힘 지속 — 사용 전 재확인 필수 (출처: https://api.airforce/v1/models).
   - 2026-12-15 18:00 공개 API 직접 확인 + 재확인 (2회 동일): tier-free 24종 유지, 정상 2종→3종 — `mistral-large-4`가 major_outage→stable로 복귀 (12/14 아침·저녁 2회 연속 비정상 후 회복, 복귀 1회라 대표 복원은 다음 워치 재확인 후 판단). 정상 3종 (`kimi-k2.7-code`·`gpt-oss-20b`·`mistral-large-4`). 전체 카탈로그 797→798종. 분 단위 뒤집힘 지속 — 사용 전 재확인 필수 (출처: https://api.airforce/v1/models).
   - 2026-12-14 18:00 공개 API 직접 확인 + 재확인 (2회 동일): tier-free 24종 유지, 정상 2종 유지 — `mistral-large-4`(대표 #2)가 major_outage 유지 (아침에 이어 2회 연속 비정상 확정 — 대표에서 제외, 대표 2종만 잔류). 정상 2종 (`kimi-k2.7-code`·`gpt-oss-20b`). 전체 카탈로그 788종 유지 (출처: https://api.airforce/v1/models).
@@ -1209,8 +1215,8 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 | 제공자 | 무료 조건 | 종료 예정 | OpenAI 호환 |
 |---|---|---|---|
-| [packet.ai Token Factory](#packet-ai) | 입·출력 토큰 $0 (2026-11-24 공식 블로그 공지) | **2026-12-16** | O |
-| Meta Muse Ember 1.1 ([OpenRouter](#openrouter)·[OpenCode Zen](#opencode-zen)·LLMTR·ZenMux) | 스텔스 `tinsel-alpha` 정체 공개 — 2026-12-08 Meta 공식 출시, 입·출력 $0 (이후 입력 $0.07/출력 $0.35 per 1M). LLMTR 경유 `muse-ember-1.1-free`도 $0 등재 (LLMTR 표기 무료 기한 2026-12-16 10:00 TSİ까지), ZenMux 경유 `muse-ember-1.1`도 전 항목 $0 표기 (2026-12-09 18:00 확인) | **2026-12-15 23:59 PST** | O |
+| [packet.ai Token Factory](#packet-ai) | ~~입·출력 토큰 $0~~ → **무료 종료** (2026-12-16 18:00 공식 블로그 "the free period ended on December 16, 2026" 확인, 이후 토큰 과금) | **종료됨 (2026-12-16)** | O |
+| Meta Muse Ember 1.1 ([OpenRouter](#openrouter)·[OpenCode Zen](#opencode-zen)·LLMTR·ZenMux) | 스텔스 `tinsel-alpha` 정체 공개 — 2026-12-08 Meta 공식 출시, 입·출력 $0 (이후 입력 $0.07/출력 $0.35 per 1M). LLMTR 경유 `muse-ember-1.1-free`도 $0 등재 (LLMTR 표기 무료 기한 2026-12-16 10:00 TSİ까지), ZenMux 경유 `muse-ember-1.1`도 전 항목 $0 표기 (2026-12-09 18:00 확인) | **2026-12-15 23:59 PST** — 2026-12-16 18:00 확인: OpenRouter·LLMTR·Token Harbor·Kilo Code 무료 종료(유료 전환/소실), OpenCode Zen `muse-ember-1.1-free`·ZenMux `muse-ember-1.1`·CrowLLM `muse-ember-1-1:free`는 아직 $0 잔류 | O |
 | [ZeroLimitAI](#zerolimitai) | 7일 체험, 일 25회 | 키 발급 후 7일 (종료 시 402) | O |
 | [Hetzner Inference API](#hetzner-inference-api) | ~~실험 단계 무료~~ → **무료 종료** (2026-12-05 확인 — 구 실험 문서 URL이 유료 개요 페이지로 리다이렉트, 유료 제품 2026-12-01 GA) | **종료됨** (공식 종료일 2026-12-08, 문서 12/05 기준 종료 상태) | O |
 | [OpenCode Zen](#opencode-zen) 무료 모델 | 기간 한정 (전 모델) | 모델별 상이 | O |
@@ -1282,25 +1288,25 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 ## packet.ai Token Factory <span class="prio p-low">낮음</span>
 
-- **대표 무료 모델 (2026-11-24 공식 블로그 확인 — 2026-12-16까지 입·출력 토큰 $0):**
+- **무료 종료 (2026-12-16 18:00 공식 블로그 직접 확인 — "the free period ended on December 16, 2026", 이후 토큰 단위 과금):** 아래는 무료 기간 중 라이브 모델이었음
   - DeepSeek V4.1 Flash — 공식 블로그 기준 라이브 모델 (API 호출 ID는 대시보드에서 확인 필요)
   - MiniMax M3.1 Flash — 공식 블로그 기준 라이브 모델
   - Qwen2.5-1.5B-Instruct — 경량 모델
   <details>
   <summary>더보기 — 무료 조건 안내</summary>
 
-  - 공식 블로그: [OpenAI-compatible API quickstart 2026: Token Factory](https://packet.ai/blog/openai-compatible-api-quickstart-token-factory) — "Input and output tokens cost $0 until December 16, 2026" (2026-11-24 게시). GPU 클라우드 packet.ai의 서버리스 추론 API (Token Factory).
+  - 공식 블로그: [OpenAI-compatible API quickstart 2026: Token Factory](https://packet.ai/blog/openai-compatible-api-quickstart-token-factory) — 2026-12-16 18:00 확인 시 "tokens are billed per token (the free period ended on December 16, 2026)"로 갱신됨 (기존 "Input and output tokens cost $0 until December 16, 2026", 2026-11-24 게시). GPU 클라우드 packet.ai의 서버리스 추론 API (Token Factory).
   - 가입: 이메일 또는 Google 계정 + SMS 인증 코드 1회. 카드 불필요.
   - 스트리밍·JSON 모드·도구 호출은 OpenAI와 동일 파라미터로 지원 (공식 블로그 명시). Kimi K3는 출시 예정 (coming soon).
-  - 2026-12-16 이후 요금은 미공개 — 종료 전후 유료 전환 여부 확인 필요.
+  - 2026-12-16 18:00 공식 블로그 직접 확인 + 재확인 (2회 동일): 무료 기간 종료 확정, 이후 입·출력 토큰 단위 과금 (구체 요금은 블로그에서 가격 페이지 안내).
   - 2026-12-03 06:00 공식 블로그 직접 확인: "Input and output tokens cost $0 until December 16, 2026" 문구 유지 (13일 남음) — 무료 종료일 변경 없음 (출처: https://packet.ai/blog/openai-compatible-api-quickstart-token-factory).
 
   </details>
 
-- **한도**: 입·출력 토큰 $0 (2026-12-16까지). 요청 수·토큰 한도 수치 미공개.
+- **한도**: 무료 종료 (2026-12-16). 이후 토큰 단위 과금.
 - **API**: OpenAI 호환. 엔드포인트 `https://api.packet.ai/v1`
 - **도구 호출**: 지원 (공식 블로그 명시)
-- **제한**: 카드 불필요, SMS 인증 필요. GPU 호스팅 업체의 신규 추론 상품이라 안정성·지속성은 미검증. 무료 종료일 2026-12-16 확정.
+- **제한**: 카드 불필요, SMS 인증 필요. 무료 기간은 2026-12-16 종료 확정 — Hermes 무료 연결 대상에서 제외.
 - **출처**: https://packet.ai/blog/openai-compatible-api-quickstart-token-factory
 - **비고**: 2026-11-28 저녁 워치 웹 검색에서 신규 포착, 공식 블로그 직접 확인 후 기간 한정 섹션에 등록. 상시 무료가 아니라 기간 한정 무료로 분류.
 
@@ -1363,6 +1369,12 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 - **xKiro AI** — OpenAI·Anthropic 호환 게이트웨이 (엔드포인트 `https://api.xkiro.com/v1`). Free $0 플랜 — 무료 모델 43종, 무료 모델 토큰 일 500K (Telegram 인증 후 1M, 00:00 UTC 갱신), 무료 모델은 플랜 허용량과 별개 (공식 Docs 가격표 직접 확인, 2026-12-08 기준). 단, Claude 모델은 API로 직접 호출 불가(xKCode·Anthropic 공식 앱 전용), 1M 한도는 Telegram 인증 필요 — 등록 여부 형님 판단 대기 (2026-12-10 아침 신규 후보 — 웹 검색 포착 + 공식 Docs 직접 확인). (출처: https://docs.xkiro.com/guides/pricing/, https://docs.xkiro.com)
 
 ## 변경 이력
+
+- 2026-12-16: 저녁 워치 — Muse Ember 1.1 무료 만료 반영: OpenRouter `:free` 14종→13종 (`meta/muse-ember-1.1:free` 제거, 유료 입력 $0.07/출력 $0.35 per 1M, 대표 #1 교체) · Token Harbor Free 3종→2종 (`muse-ember-1.1:free` 소실) · Kilo Code(확인 필요) $0 20종→19종 (`meta/muse-ember-1.1` 유료 전환) · LLMTR(확인 필요) $0 14종→13종 (`meta/muse-ember-1.1-free` 제거). 단 OpenCode Zen·ZenMux·CrowLLM에서는 아직 $0 잔류 (출처: https://openrouter.ai/api/v1/models, https://tokenharbor.ai/models?category=free, https://api.kilo.ai/api/gateway/models, https://llmtr.com/v1/models, https://opencode.ai/zen/v1/models, https://zenmux.ai/api/v1/models, https://crowllm.com/v1/models).
+- 2026-12-16: packet.ai Token Factory — 무료 종료 확정 (공식 블로그 직접 확인 + 재확인, 2회 동일): "the free period ended on December 16, 2026", 이후 토큰 단위 과금 (출처: https://packet.ai/blog/openai-compatible-api-quickstart-token-factory).
+- 2026-12-16: Api.Airforce — tier-free 24종→23종·정상 3종→2종 (공개 API 직접 확인 + 재확인, 2회 동일): `mistral-large-4` 소실 (`mistral-large-4-0` paid만 잔류), 대표 제외. 전체 802→743종 (출처: https://api.airforce/v1/models).
+- 2026-12-16: Gemini — 공식 changelog 최신 2026-12-15 (`gemini-decision-2` 출시, Free Tier 입력 무료·판정 전용이라 채팅 대표 변경 없음, `lyria-4` GA 유료), 가격표 "Free of charge" 95건→93건 (감소 항목 특정 불가) (출처: https://ai.google.dev/gemini-api/docs/changelog, https://ai.google.dev/gemini-api/docs/pricing).
+- 2026-12-16: 저녁 워치 — 위 외 직접 확인한 범위에서 변동 없음: Groq(10 RPM / 100 RPD 유지)·NVIDIA NIM(Free Endpoint 33종 유지)·OpenCode Zen(무료 10종 유지, 전체 129종)·LLM7.io(turbo 4종 유지, 전체 93→95종)·OrcaRouter($0 `-free` 5종 유지, 전체 232종)·Nous Portal(무료 1종 유지, 전체 411→413종)·AIHubMix·Z.ai(Flash 3종 잔류)·BazaarLink(6종 유지)·Agnes AI(`agnes-3.0-flash` $0 유지)·Ollama Cloud(free 표기 0건 유지). 확인 필요: CrowLLM(`:free` 24종 유지)·ZenMux($0 6종 유지). 신규 상시 무료 제공자 확인되지 않음 (웹 검색 포착 건은 집계 사이트·기존 제공자·체험 크레딧이라 Tracker 범위 외).
 
 - 2026-12-16: OpenRouter — `:free` 13종→14종 (공개 API 직접 확인 + 재확인, 2회 동일): `scaledown/toolcall-fast:free` 신규 등재 (도구 호출 전용 제약 디코딩 모델, 100K 컨텍스트, 입·출력 $0, 2026-12-15 출시). 기존 13종·대표 3종 전부 잔류 — 대표 변경 없음. 전체 카탈로그 470→472종 (출처: https://openrouter.ai/api/v1/models).
 - 2026-12-16: NVIDIA NIM — Free Endpoint 34종→33종 (curl 페이지 추출 확인 + 재확인, 2회 동일): `mistralai/mistral-large-4-1t-a52b` 제거 (free until 2026-12-15 09:00 UTC 만료 반영, 모델 페이지 'Free Endpoint' 표기 0건). 대표 무료 4종 전부 잔류 — 대표 변경 없음 (출처: https://build.nvidia.com/models?filters=nimType%3Anim_type_preview).
