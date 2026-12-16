@@ -102,6 +102,7 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
   <summary>더보기 — 전체 무료 모델 목록</summary>
 
   - 전체 무료 모델 목록: [NVIDIA NIM 무료 모델 목록 — Free Endpoint 필터](https://build.nvidia.com/models?filters=nimType%3Anim_type_preview) — 모델 목록 페이지에서 'Free Endpoint' 필터를 켠 주소로, 무료 엔드포인트 모델만 모아볼 수 있음 (2026-10-21 18:00 라이브 브라우저 직접 확인 — 필터 적용 시 42종 표시. 2026-10-23 18:00 재확인에서 43종 (42→43, 1종 증가), 모든 카드에 'Free Endpoint' 배지, 주소를 직접 열어도 필터 유지됨). 기존에 걸려 있던 메인 주소(`https://build.nvidia.com`)는 무료 목록으로 바로 가지 않아 이 주소로 교체함.
+  - 2026-12-17 06:00 curl 페이지 추출 확인 + 재확인 (2회 동일): Free Endpoint 33종→32종 (1종 감소 — 제거 모델 특정 불가, 전날 전체 목록 미보관). 본문 '32 models'·SSR 페이로드 resultTotal 32 일치 (출처: https://build.nvidia.com/models?filters=nimType%3Anim_type_preview).
   - 2026-12-16 06:00 curl 페이지 추출 확인 + 재확인 (2회 동일): Free Endpoint 34종→33종 — `mistralai/mistral-large-4-1t-a52b`가 필터 목록에서 제거됨 (free until 2026-12-15 09:00 UTC 만료 반영, 모델 페이지에서도 'Free Endpoint' 표기 0건). 본문 '33 models'·SSR 페이로드 resultTotal 33 일치. 대표 무료 4종(`nvidia/nemotron-3.5-super-vl-120b-a12b`·`moonshotai/kimi-k3.1-pro`·`nvidia/nemotron-3-ultra-550b-a55b`·`nvidia/nemotron-3.5-lightning-30b-a3b`) 전부 확인됨 — 대표 변경 없음 (출처: https://build.nvidia.com/models?filters=nimType%3Anim_type_preview, https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b).
   - 2026-12-13 18:00 curl 페이지 추출 확인 + 재확인 (2회 동일 — 1·2페이지 전수 24+10=34): Free Endpoint 39종→34종 (5종 감소 — 확인된 제거 1종은 `meta/llama-3.2-90b-vision-instruct` (3자 추적 저장소 커밋 bbc3311 — NVIDIA hosted Llama 3.2 90B Vision 엔드포인트 종료, 필터 목록 부재 확인). 나머지 4종은 12-13 아침 기준 39종 전체 목록 미보관으로 특정 불가). 본문 '34 models'·SSR 페이로드 resultTotal 34 일치. 대표 무료 4종(`nvidia/nemotron-3.5-super-vl-120b-a12b`·`moonshotai/kimi-k3.1-pro`·`nvidia/nemotron-3.5-lightning-30b-a3b`·`nvidia/nemotron-3-ultra-550b-a55b`)이 필터 목록에서 전부 확인됨 — 대표 변경 없음. `deepseek-v4-pro-0813`은 필터 목록 34종(1·2페이지 전수)에 미포함이나 모델 페이지 Free Endpoint 배지 유지. `mistralai/mistral-large-4-1t-a52b`는 필터 목록 잔류·모델 페이지 Free Endpoint 배지 유지 — 3자 커밋 기준 free until 2026-12-15 09:00 UTC (모델 페이지 인용, 2일 남음 — 내일 아침 워치에서 만료 여부 확인 필요) (출처: https://build.nvidia.com/models?filters=nimType%3Anim_type_preview, https://build.nvidia.com/deepseek-ai/deepseek-v4-pro-0813, https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b, https://github.com/mvalentsev/awesome-free-ai-coding/commit/bbc3311).
   - 2026-12-10 06:00 curl 페이지 추출 확인 + 재확인 (2회 동일 — 1·2페이지 전수 24+15=39): Free Endpoint 38종→39종 (1종 증가 — 신규 확인 모델은 `thinkingmachines/inkling-2-mini`(채팅 모델, Thinking Machines Inkling 2 Mini — 26B 멀티모달·1M 컨텍스트·함수 호출·구조화 출력·추론 지원, 모델 페이지 Free Endpoint 배지 확인)). 본문 '39 models'·SSR 페이로드 resultTotal 39 일치. 대표 무료 4종(`nvidia/nemotron-3.5-super-vl-120b-a12b`·`moonshotai/kimi-k3.1-pro`·`nvidia/nemotron-3.5-lightning-30b-a3b`·`nvidia/nemotron-3-ultra-550b-a55b`)이 필터 목록에서 전부 확인됨 — 대표 변경 없음 (`nemotron-3-ultra-550b-a55b`는 2페이지로 이동, 모델 페이지 Free Endpoint 배지 유지). `deepseek-v4-pro-0813`은 필터 목록 39종(1·2페이지 전수)에 미포함이나 모델 페이지 Free Endpoint 배지 유지 — 무료 종료 여부는 미확인, 다음 워치 재확인 (출처: https://build.nvidia.com/models?filters=nimType%3Anim_type_preview).
@@ -188,12 +189,13 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 ## OrcaRouter <span class="prio p-high">높음</span>
 
-- **대표 무료 모델 (사용성 순, 2026-10-18 기준 — 로테이션됨):**
-  - `tencent/hy4-preview-free` — 770B MoE·1M 컨텍스트, 최신 (2026-10-01 공개 API 직접 확인)
-  - `deepseek/deepseek-v4-flash-free` — 고속
-  - `tencent/hy3-free` — 무료 풀 잔류
+- **대표 무료 모델 (사용성 순, 2026-12-17 06:00 기준 — 무료 2종):**
+  - `deepseek/deepseek-v4.1-flash-1214-free` — DeepSeek V4.1 Flash 1214 빌드 무료 (2026-12-17 pricing API 직접 확인)
+  - `z-ai/glm-5.3-flash-free` — GLM-5.3 Flash 무료 풀 잔류
   <details>
   <summary>더보기 — 전체 무료 모델 안내</summary>
+
+  - 2026-12-17 06:00 pricing API 직접 확인 + 재확인 (2회 동일): $0 `-free` 5종→2종 — `tencent/hy4-preview-free`·`tencent/hy3-free`·`deepseek/deepseek-v4.1-flash-free`·`deepseek/deepseek-v4-flash-free`가 카탈로그에서 제거되고 `deepseek/deepseek-v4.1-flash-1214-free` 신규 등재, `z-ai/glm-5.3-flash-free` 잔류. 전체 카탈로그 232→229종. 대표 모델을 잔류 2종으로 교체 (출처: https://www.orcarouter.ai/api/pricing).
 
   - 2026-11-12 18:00 pricing API 직접 확인 + 재확인 (2회 동일): $0 `-free` 6종→5종 — `orca/orcaverify-text1.0-free`가 카탈로그에서 완전 제거됨 (pricing API 전체 221개 항목 중 `-free`는 5종만 확인, orcaverify 항목 자체 없음). 잔류 5종: `tencent/hy4-preview-free`·`tencent/hy3-free`·`deepseek/deepseek-v4.1-flash-free`·`deepseek/deepseek-v4-flash-free`·`z-ai/glm-5.3-flash-free` (전원 model_price 0·is_free_tier true 확인) — 대표 변경 없음 (출처: https://www.orcarouter.ai/api/pricing).
 
@@ -241,6 +243,8 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
   - Gemini 3.5 Flash-Lite — 한도 최다 (신규 권장 모델)
   <details>
   <summary>더보기 — 무료 모델 범위 안내</summary>
+
+  - 2026-12-17 06:00 공식 changelog·가격표 직접 확인: 최신 항목 2026-12-16 `gemini-live-1` GA 및 `gemini-live-duplex-1` 출시 (실시간 음성·영상 Live 모델, Free·Paid 티어 모두 제공 — Live API 전용이라 Hermes 채팅 대표 변경 없음). 가격표 "Free of charge" 93건→101건 (출처: https://ai.google.dev/gemini-api/docs/changelog, https://ai.google.dev/gemini-api/docs/pricing).
 
   - 2026-12-16 18:00 공식 changelog·가격표 직접 확인: 최신 항목 2026-12-15 `gemini-decision-2` 출시 (Decisions API 판정 전용, Free Tier 입력 "Free of charge"·출력 토큰 0개 — Hermes 채팅 연결 대상 아님) 및 `lyria-4` GA (음악 생성, Free Tier 없음). 가격표 "Free of charge" 93건 (아침 95건에서 감소 — 감소 항목 특정 불가), 대표 3종 무료 유지로 대표 변경 없음 (출처: https://ai.google.dev/gemini-api/docs/changelog, https://ai.google.dev/gemini-api/docs/pricing).
 
@@ -1369,6 +1373,12 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 - **xKiro AI** — OpenAI·Anthropic 호환 게이트웨이 (엔드포인트 `https://api.xkiro.com/v1`). Free $0 플랜 — 무료 모델 43종, 무료 모델 토큰 일 500K (Telegram 인증 후 1M, 00:00 UTC 갱신), 무료 모델은 플랜 허용량과 별개 (공식 Docs 가격표 직접 확인, 2026-12-08 기준). 단, Claude 모델은 API로 직접 호출 불가(xKCode·Anthropic 공식 앱 전용), 1M 한도는 Telegram 인증 필요 — 등록 여부 형님 판단 대기 (2026-12-10 아침 신규 후보 — 웹 검색 포착 + 공식 Docs 직접 확인). (출처: https://docs.xkiro.com/guides/pricing/, https://docs.xkiro.com)
 
 ## 변경 이력
+
+- 2026-12-17: OrcaRouter — $0 `-free` 5종→2종 (pricing API 직접 확인 + 재확인, 2회 동일): `tencent/hy4-preview-free`·`tencent/hy3-free`·`deepseek/deepseek-v4.1-flash-free`·`deepseek/deepseek-v4-flash-free` 제거, `deepseek/deepseek-v4.1-flash-1214-free` 신규 등재, `z-ai/glm-5.3-flash-free` 잔류. 전체 232→229종, 대표 모델 교체 (출처: https://www.orcarouter.ai/api/pricing).
+- 2026-12-17: NVIDIA NIM — Free Endpoint 33종→32종 (curl 페이지 추출 확인 + 재확인, 2회 동일): 제거 모델 특정 불가 (출처: https://build.nvidia.com/models?filters=nimType%3Anim_type_preview).
+- 2026-12-17: Gemini — 공식 changelog 최신 2026-12-16 (`gemini-live-1` GA·`gemini-live-duplex-1` 출시, Live API 전용이라 채팅 대표 변경 없음), 가격표 "Free of charge" 93건→101건 (출처: https://ai.google.dev/gemini-api/docs/changelog, https://ai.google.dev/gemini-api/docs/pricing).
+- 2026-12-17: CrowLLM(확인 필요) — 카탈로그 `:free` 24종→25종 (공식 카탈로그 API 직접 확인 + 재확인, 2회 동일): 전체 145→147종, 전날 전체 목록 미보관으로 신규 1종 특정 불가 — 등록 여부 형님 판단 대기 유지 (출처: https://crowllm.com/v1/models).
+- 2026-12-17: 아침 워치 — 위 4건 외 직접 확인한 범위에서 변동 없음: OpenRouter(`:free` 13종·전체 473종 유지)·Token Harbor(Free 2종 유지)·OpenCode Zen(무료 10종 유지, 전체 129→130종)·LLM7.io(turbo 4종 유지, 전체 95→92종)·Nous Portal(무료 1종 유지, 전체 413종)·Api.Airforce(tier-free 23종·정상 2종 유지, 전체 743→696종). 확인 필요: Kilo Code($0 19종 유지)·LLMTR($0 13종 유지)·ZenMux($0 6종 유지). 신규 상시 무료 제공자 확인되지 않음 (웹 검색 포착 건은 집계 사이트·기존 제공자라 Tracker 범위 외).
 
 - 2026-12-16: 저녁 워치 — Muse Ember 1.1 무료 만료 반영: OpenRouter `:free` 14종→13종 (`meta/muse-ember-1.1:free` 제거, 유료 입력 $0.07/출력 $0.35 per 1M, 대표 #1 교체) · Token Harbor Free 3종→2종 (`muse-ember-1.1:free` 소실) · Kilo Code(확인 필요) $0 20종→19종 (`meta/muse-ember-1.1` 유료 전환) · LLMTR(확인 필요) $0 14종→13종 (`meta/muse-ember-1.1-free` 제거). 단 OpenCode Zen·ZenMux·CrowLLM에서는 아직 $0 잔류 (출처: https://openrouter.ai/api/v1/models, https://tokenharbor.ai/models?category=free, https://api.kilo.ai/api/gateway/models, https://llmtr.com/v1/models, https://opencode.ai/zen/v1/models, https://zenmux.ai/api/v1/models, https://crowllm.com/v1/models).
 - 2026-12-16: packet.ai Token Factory — 무료 종료 확정 (공식 블로그 직접 확인 + 재확인, 2회 동일): "the free period ended on December 16, 2026", 이후 토큰 단위 과금 (출처: https://packet.ai/blog/openai-compatible-api-quickstart-token-factory).
