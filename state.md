@@ -439,12 +439,14 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 ## LLM7.io <span class="prio p-low">낮음</span>
 
-- **대표 무료 모델 (사용성 순, turbo 티어 — 2026-12-14 18:09 무새 재확인, turbo 4종):**
+- **대표 무료 모델 (사용성 순, turbo 티어 — 2026-12-18 06:00 확인, turbo 3종):**
   - `gpt-oss:20b` — 대표 #1 유지
   - `mistral-Nemo-Instruct-2407` — 대표 #2 유지
   - `gemma4:31b` — 31B·256K 컨텍스트·비전·도구 호출, 대표 #3 유지
   <details>
   <summary>더보기 — 전체 무료 모델 목록</summary>
+
+  - 2026-12-18 06:00 라이브 API 직접 확인 + 재확인 (2회 동일) 기준 turbo(무료) 티어 4종→3종: `minimax-m2.7`이 카탈로그에서 완전 삭제됨 (minimax 검색 시 pro 티어 4종만 잔류). 잔류 3종: `gemma4:31b`·`gpt-oss:20b`·`mistral-Nemo-Instruct-2407`. 전체 카탈로그 93→92종. 대표 3종 전부 잔류 — 대표 변경 없음 (출처: https://api.llm7.io/v1/models).
 
   - 2026-12-14 18:00 확인 기록 정정 (18:09 무새 재확인): `gpt-oss:120b`·`kimi-k2.7-code`·`minimax-m3` 3종이 카탈로그에 신규 등재된 것은 맞으나(전체 92→94종) 티어는 turbo가 아닌 pro(유료) — turbo(무료) 티어는 기존 4종(`gemma4:31b`·`gpt-oss:20b`·`minimax-m2.7`·`mistral-Nemo-Instruct-2407`, 전원 usage_based_only=false) 유지. 대표 변경 없음 (`gpt-oss:20b` #1·`mistral-Nemo-Instruct-2407` #2·`gemma4:31b` #3) (출처: https://api.llm7.io/v1/models).
 
@@ -795,13 +797,15 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 ## Api.Airforce <span class="prio p-low">낮음</span>
 
-- **대표 무료 모델 (`tier: "free"` 기준 — 2026-12-16 18:00 공개 API 직접 확인, tier-free 23종·정상 2종):**
-  - `kimi-k2.7-code` — 무료 티어, stable 유지
+- **대표 무료 모델 (`tier: "free"` 기준 — 2026-12-18 06:00 공개 API 직접 확인, tier-free 23종·정상 1종):**
+  - `kimi-k2.7-code` — 무료 티어, 2026-12-18 major_outage 전환 (1회 비정상이라 대표 유지 — 다음 워치 재확인)
   - `gpt-oss-20b` — 무료 티어, stable 유지
   <details>
   <summary>더보기 — 전체 무료 모델 목록</summary>
 
   - 전체 목록: [Api.Airforce 무료 모델 목록](https://api.airforce/ko/models/?plans=free) (한국어, Free 플랜 필터) · [모델 카탈로그 API](https://api.airforce/v1/models) — `tier: "free"`인 항목이 무료 (2026-10-15 기준 전체 657종 중 29종). ※ `access_tiers`는 유료 모델도 전부 `["free"]`라 무료 지표로 사용 불가.
+  - 2026-12-18 06:00 공개 API 직접 확인 + 재확인 (2회 동일): tier-free 23종 유지, 정상 2종→1종 — `kimi-k2.7-code`(대표 #1)가 stable→major_outage로 전환 (1회 비정상이라 대표 유지 — 2회 연속 비정상 시 대표 제외 기준, 다음 워치 재확인). 정상 1종 (`gpt-oss-20b` stable). 전체 카탈로그 677→674종. 분 단위 뒤집힘 지속 — 사용 전 재확인 필수 (출처: https://api.airforce/v1/models).
+
   - 2026-12-16 18:00 공개 API 직접 확인 + 재확인 (2회 동일): tier-free 24종→23종, 정상 3종→2종 — `mistral-large-4`가 카탈로그에서 소실 (유사 ID `mistral-large-4-0`은 paid·operational로만 잔류). 정상 2종(`kimi-k2.7-code`·`gpt-oss-20b` stable), 대표에서 `mistral-large-4` 제외. 전체 카탈로그 802→743종 (출처: https://api.airforce/v1/models).
 
   - 2026-12-16 06:00 공개 API 직접 확인: tier-free 24종 유지, 정상 3종 유지 (`kimi-k2.7-code`·`gpt-oss-20b`·`mistral-large-4` stable) — `mistral-large-4`가 2회 연속 정상이라 대표 #3으로 복원. 전체 카탈로그 798→802종. 분 단위 뒤집힘 지속 — 사용 전 재확인 필수 (출처: https://api.airforce/v1/models).
@@ -1373,6 +1377,11 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 - **xKiro AI** — OpenAI·Anthropic 호환 게이트웨이 (엔드포인트 `https://api.xkiro.com/v1`). Free $0 플랜 — 무료 모델 43종, 무료 모델 토큰 일 500K (Telegram 인증 후 1M, 00:00 UTC 갱신), 무료 모델은 플랜 허용량과 별개 (공식 Docs 가격표 직접 확인, 2026-12-08 기준). 단, Claude 모델은 API로 직접 호출 불가(xKCode·Anthropic 공식 앱 전용), 1M 한도는 Telegram 인증 필요 — 등록 여부 형님 판단 대기 (2026-12-10 아침 신규 후보 — 웹 검색 포착 + 공식 Docs 직접 확인). (출처: https://docs.xkiro.com/guides/pricing/, https://docs.xkiro.com)
 
 ## 변경 이력
+
+- 2026-12-18: LLM7.io — turbo(무료) 티어 4종→3종 (라이브 API 직접 확인 + 재확인, 2회 동일): `minimax-m2.7` 카탈로그에서 완전 삭제 (minimax 검색 시 pro 4종만 잔류), 전체 93→92종. 대표 3종 전부 잔류 — 대표 변경 없음 (출처: https://api.llm7.io/v1/models).
+- 2026-12-18: Api.Airforce — tier-free 23종 유지, 정상 2종→1종 (공개 API 직접 확인 + 재확인, 2회 동일): `kimi-k2.7-code`(대표 #1) stable→major_outage 전환 (1회 비정상이라 대표 유지, 다음 워치 재확인), 정상은 `gpt-oss-20b`만. 전체 677→674종 (출처: https://api.airforce/v1/models).
+- 2026-12-18: Kilo Code(확인 필요) — 입·출력 $0 19종→21종 (공식 게이트웨이 카탈로그 API 직접 확인 + 재확인, 2회 동일): 전체 471종, 전날 전체 목록 미보관으로 신규 2종 특정 불가 — 등록 여부 형님 판단 대기 유지 (출처: https://api.kilo.ai/api/gateway/models).
+- 2026-12-18: 아침 워치 — 위 3건 외 직접 확인한 범위에서 변동 없음: Groq(10 RPM / 100 RPD 유지)·NVIDIA NIM(Free Endpoint 32종 유지)·OrcaRouter($0 `-free` 2종·전체 229종 유지)·Gemini(changelog 최신 2026-12-16 유지, 가격표 "Free of charge" 101건 유지)·OpenRouter(`:free` 13종 유지, 전체 472→473종)·OpenCode Zen(무료 10종·전체 132종 유지)·Nous Portal(무료 1종 유지, 전체 412→414종)·Token Harbor(Free 2종 유지)·AIHubMix('27+' 유지)·Z.ai(Flash 3종 Free 표기 유지)·BazaarLink(6종 유지)·Agnes AI(`agnes-3.0-flash` 잔류)·Ollama Cloud(free 표기 0건 유지). 확인 필요: CrowLLM(`:free` 24종 유지, 전체 148→150종)·LLMTR($0 13종 유지, 전체 432종)·ZenMux(채팅 $0 6종 유지, 전체 236종). 신규 상시 무료 제공자 확인되지 않음 (웹 검색 포착 건은 집계 사이트·기존 제공자라 Tracker 범위 외).
 
 - 2026-12-17: CrowLLM(확인 필요) — 카탈로그 `:free` 25종→24종 (공식 카탈로그 API 직접 확인 + 재확인, 2회 동일): 전체 147→148종, 아침 전체 목록 미보관으로 제거 1종 특정 불가 — 등록 여부 형님 판단 대기 유지 (출처: https://crowllm.com/v1/models).
 - 2026-12-17: 저녁 워치 — 위 1건 외 직접 확인한 범위에서 변동 없음: Groq(10 RPM / 100 RPD 유지)·NVIDIA NIM(Free Endpoint 32종 유지)·OrcaRouter($0 `-free` 2종 유지, 전체 229종)·Gemini(changelog 최신 2026-12-16 유지, 가격표 "Free of charge" 101건 유지)·OpenRouter(`:free` 13종 유지, 전체 473→472종)·OpenCode Zen(무료 10종 유지, 전체 130→132종)·LLM7.io(turbo 4종 유지, 전체 92→93종)·Nous Portal(무료 1종 유지, 전체 413→412종)·Token Harbor(Free 2종 유지)·Api.Airforce(tier-free 23종·정상 2종 유지, 전체 696→677종)·AIHubMix('27+' 유지)·Z.ai(Flash Free 표기 유지)·BazaarLink(6종 유지)·Agnes AI(`agnes-3.0-flash` $0 유지)·Ollama Cloud(free 표기 0건 유지). 확인 필요: Kilo Code($0 19종 유지)·LLMTR($0 13종 유지)·ZenMux(채팅 $0 6종 유지). 신규 상시 무료 제공자 확인되지 않음 (웹 검색 포착 건은 집계 사이트·기존 제공자라 Tracker 범위 외).
