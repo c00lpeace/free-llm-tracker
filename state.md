@@ -1374,6 +1374,8 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 ## 변경 이력
 
+- 2026-12-17: CrowLLM(확인 필요) — 카탈로그 `:free` 25종→24종 (공식 카탈로그 API 직접 확인 + 재확인, 2회 동일): 전체 147→148종, 아침 전체 목록 미보관으로 제거 1종 특정 불가 — 등록 여부 형님 판단 대기 유지 (출처: https://crowllm.com/v1/models).
+- 2026-12-17: 저녁 워치 — 위 1건 외 직접 확인한 범위에서 변동 없음: Groq(10 RPM / 100 RPD 유지)·NVIDIA NIM(Free Endpoint 32종 유지)·OrcaRouter($0 `-free` 2종 유지, 전체 229종)·Gemini(changelog 최신 2026-12-16 유지, 가격표 "Free of charge" 101건 유지)·OpenRouter(`:free` 13종 유지, 전체 473→472종)·OpenCode Zen(무료 10종 유지, 전체 130→132종)·LLM7.io(turbo 4종 유지, 전체 92→93종)·Nous Portal(무료 1종 유지, 전체 413→412종)·Token Harbor(Free 2종 유지)·Api.Airforce(tier-free 23종·정상 2종 유지, 전체 696→677종)·AIHubMix('27+' 유지)·Z.ai(Flash Free 표기 유지)·BazaarLink(6종 유지)·Agnes AI(`agnes-3.0-flash` $0 유지)·Ollama Cloud(free 표기 0건 유지). 확인 필요: Kilo Code($0 19종 유지)·LLMTR($0 13종 유지)·ZenMux(채팅 $0 6종 유지). 신규 상시 무료 제공자 확인되지 않음 (웹 검색 포착 건은 집계 사이트·기존 제공자라 Tracker 범위 외).
 - 2026-12-17: OrcaRouter — $0 `-free` 5종→2종 (pricing API 직접 확인 + 재확인, 2회 동일): `tencent/hy4-preview-free`·`tencent/hy3-free`·`deepseek/deepseek-v4.1-flash-free`·`deepseek/deepseek-v4-flash-free` 제거, `deepseek/deepseek-v4.1-flash-1214-free` 신규 등재, `z-ai/glm-5.3-flash-free` 잔류. 전체 232→229종, 대표 모델 교체 (출처: https://www.orcarouter.ai/api/pricing).
 - 2026-12-17: NVIDIA NIM — Free Endpoint 33종→32종 (curl 페이지 추출 확인 + 재확인, 2회 동일): 제거 모델 특정 불가 (출처: https://build.nvidia.com/models?filters=nimType%3Anim_type_preview).
 - 2026-12-17: Gemini — 공식 changelog 최신 2026-12-16 (`gemini-live-1` GA·`gemini-live-duplex-1` 출시, Live API 전용이라 채팅 대표 변경 없음), 가격표 "Free of charge" 93건→101건 (출처: https://ai.google.dev/gemini-api/docs/changelog, https://ai.google.dev/gemini-api/docs/pricing).
