@@ -1381,10 +1381,11 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 - **Pollinations.AI** — OpenAI 호환 익명 무료 루트 공식 확인 (엔드포인트 `https://text.pollinations.ai/openai`, 키 불필요). 무료 1종 — `openai-fast` (프롬프트 16,000자 제한). 단, 3자 문서 기준 "A standard agent turn exceeds the Classic request limit. Short API requests work." — 일반 에이전트 턴은 한도를 초과해 Hermes 에이전트 용도 부적합, 모델 정체도 불명확 (`gpt-oss-20b` 별칭이 `gpt-6-luna-classic`으로 응답) — 등록 제외 권고, 형님 답 대기 (2026-12-08 저녁 신규 후보 — 3자 추적 저장소 2026-12-07 복원 + 3자 문서 직접 확인). (출처: https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/, https://text.pollinations.ai/models)
 - **xKiro AI** — OpenAI·Anthropic 호환 게이트웨이 (엔드포인트 `https://api.xkiro.com/v1`). Free $0 플랜 — 무료 모델 43종, 무료 모델 토큰 일 500K (Telegram 인증 후 1M, 00:00 UTC 갱신), 무료 모델은 플랜 허용량과 별개 (공식 Docs 가격표 직접 확인, 2026-12-08 기준). 단, Claude 모델은 API로 직접 호출 불가(xKCode·Anthropic 공식 앱 전용), 1M 한도는 Telegram 인증 필요 — 등록 여부 형님 판단 대기 (2026-12-10 아침 신규 후보 — 웹 검색 포착 + 공식 Docs 직접 확인). (출처: https://docs.xkiro.com/guides/pricing/, https://docs.xkiro.com)
 
-- **CLōD** — OpenAI 호환 공식 확인 (엔드포인트 `https://api.clod.io/v1`). 무료 텍스트 모델 일 50회·200K 토큰, 카드 불필요 (공식 페이지 직접 확인, 2026-12-19 저녁 신규 후보). 단, 공식 표기상 무료 모델은 도구 호출 미지원이라 Hermes 에이전트 용도 부적합 — 등록 제외 권고, 형님 답 대기 (출처: https://clod.io/free-cheap-ai).
+- **CLōD** — OpenAI 호환 공식 확인 (엔드포인트 `https://api.clod.io/v1`). 무료 텍스트 모델 일 50회·200K 토큰, 카드 불필요 (공식 페이지 직접 확인, 2026-12-19 저녁 신규 후보). 단, 공식 표기상 무료 모델은 도구 호출 미지원이라 Hermes 에이전트 용도 부적합 — 등록 제외 권고, 형님 답 대기 (출처: https://clod.io/free-cheap-ai). 2026-12-19 형님 결정: 확인 필요 상태 그대로 유지 (제외·등록 없이 워치로 조건 변화만 확인).
 
 ## 변경 이력
 
+- 2026-12-19: CLōD — 형님 결정으로 확인 필요 상태 유지 (제외 권고였으나 그대로 두기로 함).
 - 2026-12-19: OpenRouter — `:free` 13종→14종 (공개 API 직접 확인 + 재확인, 2회 동일): `prime-intellect/intellect-4:free` 신규 등재 (284B MoE·13B active, 1M 컨텍스트, 도구 호출·추론 지원, prompt/output $0, 만료일 표기 없음). 대표 3종 전부 잔류 — 대표 변경 없음. 전체 카탈로그 475→479종 (출처: https://openrouter.ai/api/v1/models).
 - 2026-12-19: Kilo Code(확인 필요) — 입·출력 $0 21종→20종 (공식 게이트웨이 카탈로그 API 직접 확인 + 재확인, 2회 동일): `prime-intellect/intellect-4:free`가 $0 목록에 포함됐으나 전체 $0는 1종 감소해 제거 모델 특정 불가, 전체 470→477종 — 등록 여부 형님 판단 대기 유지 (출처: https://api.kilo.ai/api/gateway/models).
 - 2026-12-19: 신규 후보 CLōD를 '확인 필요'에 추가 — 무료 텍스트 일 50회·200K 토큰·카드 불필요이나 무료 모델 도구 호출 미지원이라 Hermes 부적합, 제외 권고·형님 답 대기 (출처: https://clod.io/free-cheap-ai).
