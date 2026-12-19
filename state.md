@@ -297,6 +297,8 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
   <summary>더보기 — 전체 무료 모델 안내</summary>
 
   - 전체 무료 모델: [OpenRouter 무료 모델 목록 — 가격 $0 필터](https://openrouter.ai/models?max_price=0) — 가격 필터(max_price=0)가 적용된 주소로, 열면 $0 모델만 보임 (2026-10-21 라이브 브라우저 직접 확인 — 직접 열어도 필터 유지, 표시 모델 전부 `(free)`·$0 표기, 모델명 끝에 `:free`, 로테이션됨). 무료 전용 컬렉션 [Free AI Models on OpenRouter](https://openrouter.ai/collections/free-models)도 있음 (사용량 기준 상위 무료 모델 랭킹)
+  - 2026-12-19 18:00 공개 API 라이브 확인 + 재확인 (2회 동일): `:free` 13종→14종 — `prime-intellect/intellect-4:free` 신규 등재 (Prime Intellect INTELLECT-4, 284B MoE·13B active, DeepSeek-V4-Flash-Base 후학습, 1M 컨텍스트·최대 출력 131K, 도구 호출·추론 지원, prompt/output $0 직접 확인, 만료일 표기 없음, 유료 변형은 입력 $0.10/출력 $0.40 per 1M). 기존 13종·대표 3종 전부 잔류 — 대표 변경 없음 (품질 미검증이라 대표 편입은 보류). 전체 카탈로그 475→479종 (출처: https://openrouter.ai/api/v1/models).
+
   - 2026-12-16 18:00 공개 API 라이브 확인 + 재확인 (2회 동일): `:free` 14종→13종 — `meta/muse-ember-1.1:free`가 카탈로그에서 제거되고 유료 `meta/muse-ember-1.1`만 잔류 (입력 $0.07/출력 $0.35 per 1M, 2026-12-15 23:59 PST 무료 만료 반영). 잔류 13종 전부 잔류. 대표 변경: `muse-ember-1.1:free`(#1) 제외, `recursive/flint-v1.1:free` #1·`nvidia/nemotron-3-ultra-550b-a55b:free` #2 승격, `z-ai/glm-5.3:free` #3 신규 편입. 전체 카탈로그 472→473종 (출처: https://openrouter.ai/api/v1/models).
 
   - 2026-12-16 06:00 공개 API 라이브 확인 + 재확인 (2회 동일): `:free` 13종→14종 — `scaledown/toolcall-fast:free` 신규 등재 (ScaleDown Toolcall Fast, 도구 호출 전용 제약 디코딩 모델, 입력 100K 컨텍스트, prompt/output $0 직접 확인, 2026-12-15 출시). 기존 13종·대표 3종 전부 잔류 — 대표 변경 없음 (도구 호출 전용이라 일반 채팅 대표로는 부적합, muse-ember 무료는 2026-12-15 23:59 PST까지로 오늘 16:59 KST 만료 예정). 전체 카탈로그 470→472종 (출처: https://openrouter.ai/api/v1/models).
@@ -1379,7 +1381,14 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 - **Pollinations.AI** — OpenAI 호환 익명 무료 루트 공식 확인 (엔드포인트 `https://text.pollinations.ai/openai`, 키 불필요). 무료 1종 — `openai-fast` (프롬프트 16,000자 제한). 단, 3자 문서 기준 "A standard agent turn exceeds the Classic request limit. Short API requests work." — 일반 에이전트 턴은 한도를 초과해 Hermes 에이전트 용도 부적합, 모델 정체도 불명확 (`gpt-oss-20b` 별칭이 `gpt-6-luna-classic`으로 응답) — 등록 제외 권고, 형님 답 대기 (2026-12-08 저녁 신규 후보 — 3자 추적 저장소 2026-12-07 복원 + 3자 문서 직접 확인). (출처: https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/, https://text.pollinations.ai/models)
 - **xKiro AI** — OpenAI·Anthropic 호환 게이트웨이 (엔드포인트 `https://api.xkiro.com/v1`). Free $0 플랜 — 무료 모델 43종, 무료 모델 토큰 일 500K (Telegram 인증 후 1M, 00:00 UTC 갱신), 무료 모델은 플랜 허용량과 별개 (공식 Docs 가격표 직접 확인, 2026-12-08 기준). 단, Claude 모델은 API로 직접 호출 불가(xKCode·Anthropic 공식 앱 전용), 1M 한도는 Telegram 인증 필요 — 등록 여부 형님 판단 대기 (2026-12-10 아침 신규 후보 — 웹 검색 포착 + 공식 Docs 직접 확인). (출처: https://docs.xkiro.com/guides/pricing/, https://docs.xkiro.com)
 
+- **CLōD** — OpenAI 호환 공식 확인 (엔드포인트 `https://api.clod.io/v1`). 무료 텍스트 모델 일 50회·200K 토큰, 카드 불필요 (공식 페이지 직접 확인, 2026-12-19 저녁 신규 후보). 단, 공식 표기상 무료 모델은 도구 호출 미지원이라 Hermes 에이전트 용도 부적합 — 등록 제외 권고, 형님 답 대기 (출처: https://clod.io/free-cheap-ai).
+
 ## 변경 이력
+
+- 2026-12-19: OpenRouter — `:free` 13종→14종 (공개 API 직접 확인 + 재확인, 2회 동일): `prime-intellect/intellect-4:free` 신규 등재 (284B MoE·13B active, 1M 컨텍스트, 도구 호출·추론 지원, prompt/output $0, 만료일 표기 없음). 대표 3종 전부 잔류 — 대표 변경 없음. 전체 카탈로그 475→479종 (출처: https://openrouter.ai/api/v1/models).
+- 2026-12-19: Kilo Code(확인 필요) — 입·출력 $0 21종→20종 (공식 게이트웨이 카탈로그 API 직접 확인 + 재확인, 2회 동일): `prime-intellect/intellect-4:free`가 $0 목록에 포함됐으나 전체 $0는 1종 감소해 제거 모델 특정 불가, 전체 470→477종 — 등록 여부 형님 판단 대기 유지 (출처: https://api.kilo.ai/api/gateway/models).
+- 2026-12-19: 신규 후보 CLōD를 '확인 필요'에 추가 — 무료 텍스트 일 50회·200K 토큰·카드 불필요이나 무료 모델 도구 호출 미지원이라 Hermes 부적합, 제외 권고·형님 답 대기 (출처: https://clod.io/free-cheap-ai).
+- 2026-12-19: 저녁 워치 — 위 3건 외 직접 확인한 범위에서 변동 없음: Groq(10 RPM / 100 RPD 유지)·NVIDIA NIM(Free Endpoint 28종 유지)·OrcaRouter($0 `-free` 2종·전체 229종 유지)·Gemini(changelog 최신 2026-12-18 `gemini-helium` 유지, 가격표 "Free of charge" 107건 유지)·OpenCode Zen(무료 10종 유지, 전체 133→137종)·LLM7.io(turbo 3종 유지, 전체 90→92종)·Nous Portal(무료 1종 유지, 전체 417→420종)·Token Harbor(Free 2종 유지)·Api.Airforce(tier-free 23종·정상 2종·전체 673종 유지)·AIHubMix('27+' 유지)·Z.ai(Flash Free 표기 유지)·BazaarLink(무료 페이지 유지)·Agnes AI(`agnes-3.0-flash` 잔류)·Ollama Cloud(free 표기 0건 유지). 확인 필요: CrowLLM(`:free` 24종 유지, 전체 149→143종). 그 외 신규 상시 무료 제공자 확인되지 않음 (웹 검색 포착 건은 집계 사이트·기존 제공자·CLōD 외 후보 없음).
 
 - 2026-12-19: Gemini — `gemini-helium` GA (2026-12-18 공식 changelog, Free·Paid 티어 모두 제공, `gemini-4-hydrogen` 후속, 1M 컨텍스트). 가격표 Free Tier 입·출력·캐시 전부 "Free of charge" 직접 확인, 대표 #1 교체. 가격표 "Free of charge" 101건→107건 (출처: https://ai.google.dev/gemini-api/docs/changelog, https://ai.google.dev/gemini-api/docs/pricing).
 - 2026-12-19: NVIDIA NIM — Free Endpoint 32종→28종 (curl 페이지 추출 확인 + 재확인, 2회 동일): 제거 모델 특정 불가, 대표 무료 4종 전부 잔류 확인 (출처: https://build.nvidia.com/models?filters=nimType%3Anim_type_preview).
