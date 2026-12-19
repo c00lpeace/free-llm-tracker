@@ -1003,13 +1003,14 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 ## BazaarLink <span class="prio p-low">낮음</span>
 
-- **대표 무료 모델 (2026-10-03 공식 무료 페이지 직접 확인):**
+- **대표 무료 모델 (2026-12-20 06:00 공식 무료 페이지 직접 확인 — 무료 5종):**
   - `qwen/qwen3.7-flash` — 1M 컨텍스트, 텍스트·이미지·비디오 입력 (24시간 프로브 100%)
-  - `deepseek/deepseek-v4-flash-0731free` — 약 1M 컨텍스트, 텍스트 전용 (24시간 프로브 91%·21/23, 2026-11-21 06:00 확인 — 프로브 변동 범위 내라 대표 유지)
+  - `deepseek/deepseek-flash-free` — 약 1M 컨텍스트, 텍스트 전용 (24시간 프로브 100%·24/24, 2026-12-20 확인 — 기존 대표 `deepseek/deepseek-v4-flash-0731free` 제거로 교체)
   <details>
   <summary>더보기 — 무료 조건 안내</summary>
 
   - 공식 페이지: [BazaarLink Free](https://bazaarlink.ai/free) — "Free — No Credit Card Required"
+  - 2026-12-20 06:00 확인 (카탈로그 스냅샷 2026-12-19 20:50 UTC, 페이지 직접 확인 + 재확인, 2회 동일): 무료 6종→5종 — `deepseek/deepseek-v4-flash-0731free`(기존 대표 #2)가 목록에서 완전 제외됨 (페이지 전체 해당 ID 0건·페이지 표기 '5 Models'). 잔류 5종: `qwen/qwen3.7-flash`·`deepseek/deepseek-flash-free`·`nvidia/nemotron-3.5-lightning-free`·`stealth/glyph-cluster`·`reflection/beam-contributor`. 24h 프로브: glyph-cluster 88%(21/24) 외 4종 100%(24/24). 대표 #2를 `deepseek/deepseek-flash-free`로 교체 (출처: https://bazaarlink.ai/free).
   - 2026-12-04 06:00 확인 (카탈로그 스냅샷 2026-12-03 20:24 UTC, 페이지 직접 확인 + 재확인, 2회 동일): 무료 7종→6종 — `recursive/flint-v1.0`이 목록에서 완전 제외됨 (2026-11-27 등재 후 7일 만에 종료, 페이지 전체 'flint'·'recursive' 0건·페이지 표기 '6 Models'). 잔류 6종 전부 잔류: `qwen/qwen3.7-flash`·`deepseek/deepseek-v4-flash-0731free`·`stealth/glyph-cluster`·`nvidia/nemotron-3.5-lightning-free`·`deepseek/deepseek-flash-free`·`reflection/beam-contributor`. ※ 같은 모델이 OpenRouter에서도 2026-12-03 제거 확인 (`flint-v1.0:free`→`flint-v1.1:free` 교체) — Flint 1.0 무료 제공이 양쪽에서 동시 종료. 대표 2종(`qwen/qwen3.7-flash`·`deepseek/deepseek-v4-flash-0731free`)은 모두 잔류 — 대표 변경 없음 (출처: https://bazaarlink.ai/free).
   - 2026-12-02 18:00 확인 (카탈로그 스냅샷 2026-12-02 08:25 UTC, 페이지 직접 확인 + 재확인, 2회 동일): 무료 6종→7종 — `deepseek/deepseek-flash-free` 신규 등재 (DeepSeek Flash Free, 1,048,576 컨텍스트, 프로브 'Insufficient samples' — 신규), `reflection/beam-free`가 목록에서 제외되고 `reflection/beam-contributor` 신규 등재 (Beam Contributor, 1,048,576 컨텍스트, 프로브 'Insufficient samples' — 신규, 동일 모델의 명칭 변경인지 별개 모델인지 페이지에 명시 없음). 잔류 5종 전부 잔류. 24h 프로브(2026-12-02 08 UTC 기준): `qwen/qwen3.7-flash`·`nvidia/nemotron-3.5-lightning-free`·`recursive/flint-v1.0`·`deepseek/deepseek-v4-flash-0731free` 100%(23/23) 유지, `stealth/glyph-cluster` 87%→70%(16/23)로 하락 — 프로브 변동 범위 내라 대표 변경 없음. 대표 2종(`qwen/qwen3.7-flash`·`deepseek/deepseek-v4-flash-0731free`)은 모두 100% — 대표 변경 없음 (출처: https://bazaarlink.ai/free).
   - 2026-11-28 18:00 확인 (카탈로그 스냅샷 2026-11-28 05:00 UTC, 페이지 직접 확인 + 재확인, 2회 동일): 무료 7종→6종 — `humansand/ampersand-v0.1`이 목록에서 완전 제외됨 (2026-11-27 등재 후 하루 만에 종료, 페이지 전체 'ampersand' 0건·페이지 표기 '6 Models'). 잔류 6종 전부 잔류. 24h 프로브(2026-11-28 08 UTC 기준): `qwen/qwen3.7-flash`·`reflection/beam-free`·`recursive/flint-v1.0` 100%(23/23) 유지, `stealth/glyph-cluster` 91%→87%(20/23)·`nvidia/nemotron-3.5-lightning-free` 100%→96%(22/23)·`deepseek/deepseek-v4-flash-0731free` 100%→91%(21/23)로 하락 — 프로브 변동 범위 내라 대표 변경 없음 (출처: https://bazaarlink.ai/free).
@@ -1384,6 +1385,10 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 - **CLōD** — OpenAI 호환 공식 확인 (엔드포인트 `https://api.clod.io/v1`). 무료 텍스트 모델 일 50회·200K 토큰, 카드 불필요 (공식 페이지 직접 확인, 2026-12-19 저녁 신규 후보). 단, 공식 표기상 무료 모델은 도구 호출 미지원이라 Hermes 에이전트 용도 부적합 — 등록 제외 권고, 형님 답 대기 (출처: https://clod.io/free-cheap-ai). 2026-12-19 형님 결정: 확인 필요 상태 그대로 유지 (제외·등록 없이 워치로 조건 변화만 확인).
 
 ## 변경 이력
+
+- 2026-12-20: BazaarLink — 무료 6종→5종 (공식 무료 페이지 직접 확인 + 재확인, 2회 동일, 카탈로그 스냅샷 2026-12-19 20:50 UTC): `deepseek/deepseek-v4-flash-0731free`(기존 대표 #2) 목록에서 완전 제외, 대표 #2를 `deepseek/deepseek-flash-free`(24h 프로브 100%)로 교체. 잔류 5종 전부 확인 (출처: https://bazaarlink.ai/free).
+- 2026-12-20: LLMTR(확인 필요) — 입·출력 $0 13종→14종 (공식 카탈로그 API 직접 확인 + 재확인, 2회 동일): `prime-intellect/intellect-4-free` 신규 $0 등재로 보임 (2026-12-19 아침 13종 기준 대조), 전체 427→435종 — 등록 여부 형님 판단 대기 유지 (출처: https://llmtr.com/v1/models).
+- 2026-12-20: 아침 워치 — 위 2건 외 직접 확인한 범위에서 변동 없음: Groq(10 RPM / 100 RPD 유지)·NVIDIA NIM(Free Endpoint 28종 유지, 대표 4종 잔류)·OrcaRouter($0 `-free` 2종·전체 229종 유지)·Gemini(가격표 "Free of charge" 107건 유지)·OpenRouter(`:free` 14종·전체 479종 유지)·OpenCode Zen(무료 10종·전체 137종 유지)·LLM7.io(turbo 3종 유지, 전체 92→89종)·Nous Portal(무료 1종 유지, 전체 420→421종)·Token Harbor(Free 2종 유지)·Api.Airforce(tier-free 23종·정상 2종 유지, 전체 673→675종)·AIHubMix('27+' 유지)·Z.ai(Flash Free 표기 유지)·Agnes AI(`agnes-3.0-flash` 잔류)·Ollama Cloud(free 표기 0건 유지). 확인 필요: Kilo Code($0 20종 유지, 전체 477→474종)·CrowLLM(`:free` 24종 유지, 전체 143→147종)·ZenMux(채팅 $0 6종 유지, 전체 239종). 신규 상시 무료 제공자 확인되지 않음 (웹 검색 포착 건은 집계 사이트·기존 제공자·확인 필요 후보라 Tracker 범위 외).
 
 - 2026-12-19: CLōD — 형님 결정으로 확인 필요 상태 유지 (제외 권고였으나 그대로 두기로 함).
 - 2026-12-19: OpenRouter — `:free` 13종→14종 (공개 API 직접 확인 + 재확인, 2회 동일): `prime-intellect/intellect-4:free` 신규 등재 (284B MoE·13B active, 1M 컨텍스트, 도구 호출·추론 지원, prompt/output $0, 만료일 표기 없음). 대표 3종 전부 잔류 — 대표 변경 없음. 전체 카탈로그 475→479종 (출처: https://openrouter.ai/api/v1/models).
