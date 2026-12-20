@@ -1210,6 +1210,31 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 - **출처**: https://ollama.com/search?c=cloud , https://ollama.com/pricing , https://ollama.com/blog/reflection-beam
 - **비고**: 2026-10-15 본 목록 제외, 2026-10-21 형님 결정으로 '확인 필요' 후보에서도 완전 제외했으나, 같은 날 형님이 클라우드 모델 페이지가 로그인 없이 열리고 free 태그로 무료 모델을 특정할 수 있음을 직접 확인해 재등록으로 전환. 제외 사유였던 'starter 명단 비공개'는 여전히 유효하므로, 등록 범위를 공개 확인 가능한 free 태그 모델 + 공식 공지 프로모션으로 한정함.
 
+<a id="vaaya"></a>
+
+## Vaaya <span class="prio p-low">낮음</span>
+
+- 대표 무료 모델 (사용성 순):
+  - `deepseek/deepseek-v4.1-flash:free` — 기본값 `vaaya/free`, 1M 컨텍스트, 긴 문서·코딩용
+  - `openai/gpt-oss-120b:free` — 추론·도구 호출용, 131K 컨텍스트
+  - `google/gemma-4-26b-a4b-it:free` — 이미지 입력·다국어, 262K 컨텍스트
+  <details>
+  <summary>더보기 — 무료 모델 전체 목록과 조건</summary>
+
+  - 무료 4종 전체: `deepseek/deepseek-v4.1-flash:free`(기본값 `vaaya/free`)·`openai/gpt-oss-120b:free`·`google/gemma-4-26b-a4b-it:free`·`openai/gpt-oss-20b:free` (공식 무료 페이지 직접 확인, 2026-12-21)
+  - 무료 확인 링크: [Vaaya 공식 무료 페이지](https://vaaya.ai/free-llm-api) — 무료 모델 4종과 한도·조건이 한 페이지에 표로 정리돼 있음 (2026-12-21 라이브 확인)
+  - 같은 키로 임베딩(Qwen3 Embedding 8B, 일 1,000,000토큰)·음성 합성(일 5,000자)·음성 인식(Whisper, 일 30분)도 무료 한도 안에서 별도 제공 — 채팅 토큰 한도와 별개
+  - 2026-12-21 형님 결정으로 '확인 필요'에서 본 목록으로 등록. 공식 표기가 "Free while we can afford it"(감당할 수 있는 동안 무료)라 상시 무료 보장은 없으며, 한도 변경 시 사전 이메일 안내를 약속함
+
+  </details>
+
+- **한도**: 일 200,000토큰·30 RPM (계정당, 인도 시간 자정 리셋). 초대 링크로 가입한 개발자가 무료 호출을 하면 하루 한도가 100,000토큰씩 최대 1,000,000토큰까지 늘어남
+- **API**: OpenAI 호환. 엔드포인트 `https://vaaya.ai/api/llm/v1`
+- **도구 호출**: 가능 표기 (공식 페이지에서 `openai/gpt-oss-120b:free`를 추론·도구 호출용으로 안내)
+- **제한**: 카드 불필요. 무료 키는 만든 지 90일 이상 된 GitHub 계정 연결이 필요하고 계정당 1개. 프롬프트는 학습에 쓰지 않고 무료 모델 운영사도 보관하지 않는다고 표기 (요청 지문·토큰 수는 남음). 무료 구간 가동 보장 없음
+- **출처**: https://vaaya.ai/free-llm-api
+- **비고**: "감당할 수 있는 동안 무료" 조건이라 상시 무료 보장이 없고 하루 20만 토큰으로는 Hermes 상시 메인으로 부족해 우선순위 낮음. 보조·백업 경로로 적합. 무료 종료·한도 축소 시 Tracker에서 재검토.
+
 <a id="cline"></a>
 
 ## Cline <span class="prio p-no">연동 불가</span>
@@ -1385,10 +1410,9 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 - **CLōD** — OpenAI 호환 공식 확인 (엔드포인트 `https://api.clod.io/v1`). 무료 텍스트 모델 일 50회·200K 토큰, 카드 불필요 (공식 페이지 직접 확인, 2026-12-19 저녁 신규 후보). 단, 공식 표기상 무료 모델은 도구 호출 미지원이라 Hermes 에이전트 용도 부적합 — 등록 제외 권고, 형님 답 대기 (출처: https://clod.io/free-cheap-ai). 2026-12-19 형님 결정: 확인 필요 상태 그대로 유지 (제외·등록 없이 워치로 조건 변화만 확인).
 
-- **Vaaya** — OpenAI 호환 공식 확인 (엔드포인트 `https://vaaya.ai/api/llm/v1`). 무료 4종 — `openai/gpt-oss-120b:free`(기본값 `vaaya/free`, 도구 호출 가능 표기)·`deepseek/deepseek-v4-flash:free`·`google/gemma-4-26b-a4b-it:free`·`openai/gpt-oss-20b:free`, 일 200,000토큰·30 RPM, 카드 불필요, 프롬프트 학습 미사용 표기 (공식 페이지 직접 확인, 2026-12-20 저녁 신규 후보). 단, 무료 키는 90일 이상 된 GitHub 계정 연결이 필요하고(계정당 1개), 공식 표기가 "Free while we can afford it"(감당할 수 있는 동안 무료)라 상시 무료 보장은 없음 — 등록 여부 형님 판단 대기 (출처: https://vaaya.ai/free-llm-api).
-
 ## 변경 이력
 
+- 2026-12-21: Vaaya — 형님 결정으로 '확인 필요'에서 본 목록(상시 무료, 우선순위 낮음)으로 등록. 공식 무료 페이지 직접 재확인: 무료 4종(`deepseek/deepseek-v4.1-flash:free` 기본값 `vaaya/free`·`openai/gpt-oss-120b:free`·`google/gemma-4-26b-a4b-it:free`·`openai/gpt-oss-20b:free`), 일 200,000토큰·30 RPM, 카드 불필요, 프롬프트 학습 미사용 표기. 단, 90일 이상 된 GitHub 계정 연결 필요 + "Free while we can afford it"라 상시 무료 보장 없음 (출처: https://vaaya.ai/free-llm-api).
 - 2026-12-21: Api.Airforce — 공개 API 직접 확인 + 재확인 (2회 동일): 전체 675종→628종, tier-free 23종→0종 (전 모델 paid·paid_only, 대표 `kimi-k2.7-code`·`gpt-oss-20b` 포함). 단 공식 모델 페이지는 전체 674종·무료 3종 표기라 상충 — 무료 종료 확정 불가, 대표 목록 유지·저녁 워치 재확인 필요 (출처: https://api.airforce/v1/models, https://api.airforce/ko/models/?plans=free).
 - 2026-12-21: CrowLLM(확인 필요) — 카탈로그 `:free` 24종→23종 (공식 카탈로그 API 직접 확인 + 재확인, 2회 동일): 전체 145종→142종, 전날 전체 목록 미보관으로 제거 1종 특정 불가 — 등록 여부 형님 판단 대기 유지 (출처: https://crowllm.com/v1/models).
 - 2026-12-21: LLMTR(확인 필요) — 입·출력 $0 14종→15종 (공식 카탈로그 API 직접 확인 + 재확인, 2회 동일): 전체 435종→436종, 전날 전체 목록 미보관으로 신규 1종 특정 불가 — 등록 여부 형님 판단 대기 유지 (출처: https://llmtr.com/v1/models).
