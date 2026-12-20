@@ -801,13 +801,14 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 
 ## Api.Airforce <span class="prio p-low">낮음</span>
 
-- **대표 무료 모델 (`tier: "free"` 기준 — 2026-12-18 18:00 공개 API 직접 확인, tier-free 23종·정상 2종):**
-  - `kimi-k2.7-code` — 무료 티어, 2026-12-18 저녁 stable 복귀 (아침 major_outage에서 회복 — 대표 유지)
-  - `gpt-oss-20b` — 무료 티어, stable 유지
+- **대표 무료 모델 (`tier: "free"` 기준 — 2026-12-21 06:00 공개 API 직접 확인 + 재확인, 2회 동일: 전체 628종 전부 `tier: "paid"`로 tier-free 23종→0종. 단 공식 모델 페이지는 전체 674종·무료 3종 표기라 상충 — 무료 종료 확정 불가, 대표 목록은 재확인 전까지 유지):**
+  - `kimi-k2.7-code` — 2026-12-21 아침 API 기준 paid·paid_only (공식 페이지 무료 3종 표기와 상충, 사용 전 재확인 필수)
+  - `gpt-oss-20b` — 2026-12-21 아침 API 기준 paid·paid_only (공식 페이지 무료 3종 표기와 상충, 사용 전 재확인 필수)
   <details>
   <summary>더보기 — 전체 무료 모델 목록</summary>
 
   - 전체 목록: [Api.Airforce 무료 모델 목록](https://api.airforce/ko/models/?plans=free) (한국어, Free 플랜 필터) · [모델 카탈로그 API](https://api.airforce/v1/models) — `tier: "free"`인 항목이 무료 (2026-10-15 기준 전체 657종 중 29종). ※ `access_tiers`는 유료 모델도 전부 `["free"]`라 무료 지표로 사용 불가.
+  - 2026-12-21 06:00 공개 API 직접 확인 + 재확인 (2회 동일): 전체 675종→628종, tier-free 23종→0종 — 전 모델 `tier: "paid"`·`access_tiers: ["paid_only"]`, 기존 대표 `kimi-k2.7-code`·`gpt-oss-20b`도 paid 전환 표기. 단 공식 모델 페이지(2026-12-20 20:57 UTC 크롤)는 전체 674종·무료 3종으로 표기해 API와 상충 — 무료 티어 종료인지 API 표기 변경인지 확정 불가, 대표 목록은 유지하고 저녁 워치에서 재확인 필요 (출처: https://api.airforce/v1/models, https://api.airforce/ko/models/?plans=free).
   - 2026-12-18 18:00 공개 API 직접 확인 + 재확인 (2회 동일): tier-free 23종 유지, 정상 1종→2종 — `kimi-k2.7-code`(대표 #1)가 major_outage→stable로 복귀 (아침 비정상 1회 후 회복 — 대표 유지 확정). 정상 2종 (`kimi-k2.7-code`·`gpt-oss-20b` stable). 전체 카탈로그 674→673종. 분 단위 뒤집힘 지속 — 사용 전 재확인 필수 (출처: https://api.airforce/v1/models).
   - 2026-12-18 06:00 공개 API 직접 확인 + 재확인 (2회 동일): tier-free 23종 유지, 정상 2종→1종 — `kimi-k2.7-code`(대표 #1)가 stable→major_outage로 전환 (1회 비정상이라 대표 유지 — 2회 연속 비정상 시 대표 제외 기준, 다음 워치 재확인). 정상 1종 (`gpt-oss-20b` stable). 전체 카탈로그 677→674종. 분 단위 뒤집힘 지속 — 사용 전 재확인 필수 (출처: https://api.airforce/v1/models).
 
@@ -1387,6 +1388,11 @@ Hermes Agent(OCI 무료 인스턴스)에 연결할 무료 LLM API 제공자 조�
 - **Vaaya** — OpenAI 호환 공식 확인 (엔드포인트 `https://vaaya.ai/api/llm/v1`). 무료 4종 — `openai/gpt-oss-120b:free`(기본값 `vaaya/free`, 도구 호출 가능 표기)·`deepseek/deepseek-v4-flash:free`·`google/gemma-4-26b-a4b-it:free`·`openai/gpt-oss-20b:free`, 일 200,000토큰·30 RPM, 카드 불필요, 프롬프트 학습 미사용 표기 (공식 페이지 직접 확인, 2026-12-20 저녁 신규 후보). 단, 무료 키는 90일 이상 된 GitHub 계정 연결이 필요하고(계정당 1개), 공식 표기가 "Free while we can afford it"(감당할 수 있는 동안 무료)라 상시 무료 보장은 없음 — 등록 여부 형님 판단 대기 (출처: https://vaaya.ai/free-llm-api).
 
 ## 변경 이력
+
+- 2026-12-21: Api.Airforce — 공개 API 직접 확인 + 재확인 (2회 동일): 전체 675종→628종, tier-free 23종→0종 (전 모델 paid·paid_only, 대표 `kimi-k2.7-code`·`gpt-oss-20b` 포함). 단 공식 모델 페이지는 전체 674종·무료 3종 표기라 상충 — 무료 종료 확정 불가, 대표 목록 유지·저녁 워치 재확인 필요 (출처: https://api.airforce/v1/models, https://api.airforce/ko/models/?plans=free).
+- 2026-12-21: CrowLLM(확인 필요) — 카탈로그 `:free` 24종→23종 (공식 카탈로그 API 직접 확인 + 재확인, 2회 동일): 전체 145종→142종, 전날 전체 목록 미보관으로 제거 1종 특정 불가 — 등록 여부 형님 판단 대기 유지 (출처: https://crowllm.com/v1/models).
+- 2026-12-21: LLMTR(확인 필요) — 입·출력 $0 14종→15종 (공식 카탈로그 API 직접 확인 + 재확인, 2회 동일): 전체 435종→436종, 전날 전체 목록 미보관으로 신규 1종 특정 불가 — 등록 여부 형님 판단 대기 유지 (출처: https://llmtr.com/v1/models).
+- 2026-12-21: 아침 워치 — 위 3건 외 직접 확인한 범위에서 변동 없음: Groq(10 RPM / 100 RPD 유지)·NVIDIA NIM(Free Endpoint 표기 유지)·OrcaRouter($0 `-free` 2종·전체 229종 유지)·Gemini(가격표 "Free of charge" 107건 유지)·OpenRouter(`:free` 14종·전체 479종 유지)·OpenCode Zen(무료 10종 유지, 전체 137종→144종)·LLM7.io(turbo 3종·전체 91종 유지)·Nous Portal(무료 1종·전체 421종 유지)·Token Harbor(Free 2종 유지)·AIHubMix('27+' 유지)·Z.ai(Limited-time Free 표기 유지)·BazaarLink(무료 5종 유지, 스냅샷 2026-12-20 20:49 UTC)·Agnes AI(`agnes-3.0-flash` 잔류)·Ollama Cloud(free 표기 0건 유지). 확인 필요: Kilo Code($0 20종·전체 474종 유지)·ZenMux(채팅 $0 6종·전체 239종 유지). 신규 상시 무료 제공자 확인되지 않음 (웹 검색 포착 건은 집계 사이트·기존 제공자·확인 필요 후보라 Tracker 범위 외).
 
 - 2026-12-20: 신규 후보 Vaaya를 '확인 필요'에 추가 — OpenAI 호환, 무료 4종(`openai/gpt-oss-120b:free`·`deepseek/deepseek-v4-flash:free`·`google/gemma-4-26b-a4b-it:free`·`openai/gpt-oss-20b:free`), 일 200,000토큰·30 RPM, 카드 불필요, 도구 호출 가능 표기. 단, 90일 이상 된 GitHub 계정 연결 필요 + "Free while we can afford it"라 상시 무료 보장 없음 — 등록 여부 형님 판단 대기 (출처: https://vaaya.ai/free-llm-api).
 - 2026-12-20: 저녁 워치 — 위 1건 외 직접 확인한 범위에서 변동 없음: Groq(10 RPM / 100 RPD 유지)·NVIDIA NIM(Free Endpoint 28종 유지, 대표 4종 잔류)·OrcaRouter($0 `-free` 2종·전체 229종 유지)·Gemini(changelog 최신 2026-12-18 유지, 가격표 "Free of charge" 107건 유지)·OpenRouter(`:free` 14종·전체 479종 유지)·OpenCode Zen(무료 10종·전체 137종 유지)·LLM7.io(turbo 3종 유지, 전체 89→91종)·Nous Portal(무료 1종·전체 421종 유지)·Token Harbor(Free 2종 유지)·Api.Airforce(tier-free 23종·정상 2종·전체 675종 유지)·AIHubMix('27+' 유지)·Z.ai(Flash 3종 Free 표기 유지)·BazaarLink(무료 5종 유지, 스냅샷 2026-12-20 08:52 UTC)·Agnes AI(`agnes-3.0-flash` 잔류)·AnyAPI(Free 대표 3종 노출 유지)·Ollama Cloud(free 표기 0건 유지). 확인 필요: Kilo Code($0 20종·전체 474종 유지)·CrowLLM(`:free` 24종 유지, 전체 147→145종)·LLMTR($0 14종·전체 435종 유지)·ZenMux(채팅 $0 6종·전체 239종 유지). 그 외 신규 상시 무료 제공자 확인되지 않음.
